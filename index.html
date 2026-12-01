@@ -39,6 +39,13 @@ body{overflow-x:hidden}
 .ks-glow:hover{filter:saturate(1.35) brightness(1.06)}
 @keyframes ksSpin{to{transform:rotate(360deg)}}@keyframes ksFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.ks-reveal,.ks-tilt,.ks-float{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+</style><style id="ks-photo-lower">
+/* PHOTO DIRECTION — product visual drops lower so the editorial title leads */
+.hero{min-height:115svh;align-items:flex-start;padding-top:16vh}
+.hero-copy{padding-top:5vh}
+.garment{position:absolute;right:7vw;bottom:3vh;width:min(34vw,520px);height:min(55vh,620px);z-index:2}
+.hero-star{top:16%;right:8vw}
+@media(max-width:800px){.hero{min-height:120svh;padding-top:15vh}.garment{right:8vw;bottom:4vh;width:65vw;height:43vh}.hero-star{top:24%;right:8vw;width:48vw}}
 </style></head>
 <body>
 <header class="nav"><a class="brand" href="#top"><span class="mark"><span>✦</span></span>KRICT THRAFTS</a><nav class="links"><a href="#wardrobe">SHOP</a><a href="#objects">OBJECTS</a><a href="#story">ABOUT</a><button id="bagOpen">BAG <span id="bagCount">00</span></button></nav></header>
