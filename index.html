@@ -60,7 +60,8 @@ header{height:78px;background:#10110fee;border-bottom:1px solid var(--line);back
 .objects{padding:14vw 6vw;background:#171815}.objects h2{font:600 clamp(70px,9vw,140px)/.78 "Space Grotesk";letter-spacing:-.1em}.object{background:#0d0e0c}.object img{filter:saturate(.7);transition:filter .6s,transform .8s}.object:hover img{filter:saturate(1);transform:scale(1.025)}
 .products,.lookbook,.story{padding:14vw 6vw}.btn{font:500 9px "DM Mono"}.progress{display:none}
 @media(max-width:800px){.hero{min-height:120svh;padding:120px 7vw 0}.hero-star{width:48vw;right:7vw;top:22%}.garment{right:8vw;bottom:3vh;width:65vw;height:43vh}.object-grid{grid-template-columns:1fr}}
-</style></head>
+</style><style id="ks-mobile-cinema">@media(max-width:800px){body{overflow-x:hidden}.ks-mobile-fx{opacity:0;transform:translate3d(0,70px,0) scale(.96);filter:blur(8px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1),filter .9s ease}.ks-mobile-fx.ks-mobile-in{opacity:1;transform:none;filter:none}.ks-mobile-image{overflow:hidden}.ks-mobile-image img{transform:scale(1.15);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.ks-mobile-image.ks-mobile-in img{transform:scale(1)}.ks-look-fx{transform:translate3d(0,var(--ks-py,0px),0);will-change:transform}.hero h1{animation:ksMobileHero .9s cubic-bezier(.16,1,.3,1) both}@keyframes ksMobileHero{from{opacity:0;transform:translateY(45px) scale(.96)}to{opacity:1;transform:none}}}</style>
+</head>
 <body>
 <header class="nav"><a class="brand" href="#top"><span class="mark"><span>✦</span></span>KRICT THRAFTS</a><nav class="links"><a href="#wardrobe">SHOP</a><a href="#objects">OBJECTS</a><a href="#story">ABOUT</a><button id="bagOpen">BAG <span id="bagCount">00</span></button></nav></header>
 <main id="top">
@@ -117,4 +118,5 @@ if(fine&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
 let ticking=false;addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m?scrollY/m*100:0)+"%";ticking=false})},{passive:true});
 document.querySelectorAll("button,a").forEach(el=>el.classList.add("ks-magnetic"));
 })();
-</script></body></html>
+</script><script id="ks-mobile-cinema-js">(()=>{if(!matchMedia("(max-width:800px)").matches)return;const els=[...document.querySelectorAll(".objects,.story,.object,.object-grid,.object figcaption,.foot,.wardrobe,.look,.hero-copy,.cta")];els.forEach((e,i)=>{e.classList.add("ks-mobile-fx");e.style.transitionDelay=Math.min(i%8*60,360)+"ms";if(e.querySelector("img"))e.classList.add("ks-mobile-image")});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ks-mobile-in");io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -8%"});els.forEach(e=>io.observe(e));let raf=0;addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{document.querySelectorAll(".hero-star,.object img,.garment").forEach(el=>{let r=el.getBoundingClientRect(),p=(innerHeight/2-(r.top+r.height/2))/innerHeight;el.style.setProperty("--ks-py",Math.max(-14,Math.min(14,p*14))+"px");el.classList.add("ks-look-fx")});raf=0})},{passive:true})})();</script>
+</body></html>
